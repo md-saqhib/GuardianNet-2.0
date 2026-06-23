@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In — GuardianNet 2.0</title>
+    <meta name="description" content="Sign in to GuardianNet 2.0 — AI-powered child safety platform">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="particleCanvas"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<div class="auth-page">
+    <div class="auth-left">
+        <div class="auth-left-content">
+            <div class="auth-shield">
+                <i class="fas fa-shield-halved"></i>
+            </div>
+            <h2>Welcome Back to<br><span style="background:linear-gradient(135deg,#818cf8,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent">GuardianNet 2.0</span></h2>
+            <p>Your AI-powered child safety intelligence platform. Every child protected, every moment.</p>
+            <div class="auth-features">
+                <div class="auth-feature-item"><i class="fas fa-brain"></i><span>AI Threat Detection</span></div>
+                <div class="auth-feature-item"><i class="fas fa-bolt"></i><span>Instant SOS Alerts</span></div>
+                <div class="auth-feature-item"><i class="fas fa-lock"></i><span>Military-Grade Encryption</span></div>
+                <div class="auth-feature-item"><i class="fas fa-chart-line"></i><span>Real-time Analytics</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="auth-right">
+        <div class="auth-form-wrap">
+            <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--text-secondary);margin-bottom:28px;transition:color 0.2s" onmouseover="this.style.color='var(--accent-1)'" onmouseout="this.style.color='var(--text-secondary)'">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            <div class="nav-brand" style="margin-bottom:24px">
+                <div class="brand-icon"><i class="fas fa-shield-halved"></i></div>
+                <span>Guardian<span class="brand-accent">Net</span> <sup class="version-badge">2.0</sup></span>
+            </div>
+            <h3>Sign In</h3>
+            <p class="auth-sub">Enter your credentials to access your dashboard</p>
+            <form class="auth-form" id="loginForm">
+                <div class="auth-form-group">
+                    <label>Email Address</label>
+                    <div class="auth-input-wrap">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="loginEmail" placeholder="name@example.com" required>
+                    </div>
+                </div>
+                <div class="auth-form-group">
+                    <label>Password</label>
+                    <div class="auth-input-wrap">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                        <button type="button" class="toggle-password"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="form-options">
+                    <label class="form-check">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="forgot.html">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-auth">
+                    <i class="fas fa-right-to-bracket"></i> Sign In to Dashboard
+                </button>
+                <div class="auth-divider">or</div>
+                <p class="auth-switch">Don't have an account? <a href="register.html">Register here</a></p>
+                <p class="auth-switch" style="margin-top:8px"><a href="admin.html" style="color:var(--accent-4)"><i class="fas fa-shield-halved"></i> Admin Portal</a></p>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

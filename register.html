@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — GuardianNet 2.0</title>
+    <meta name="description" content="Register on GuardianNet 2.0 to protect your children with AI-powered safety">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+    .auth-page { grid-template-columns: 1fr 1.2fr; }
+    .auth-form-wrap { max-width: 520px; }
+    </style>
+</head>
+<body>
+<canvas id="particleCanvas"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="auth-page">
+    <div class="auth-left">
+        <div class="auth-left-content">
+            <div class="auth-shield"><i class="fas fa-user-shield"></i></div>
+            <h2>Join <span style="background:linear-gradient(135deg,#818cf8,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent">GuardianNet</span></h2>
+            <p>Start protecting your family with our AI-powered platform trusted by 12,500+ families.</p>
+            <div class="auth-features">
+                <div class="auth-feature-item"><i class="fas fa-rocket"></i><span>Setup in under 3 minutes</span></div>
+                <div class="auth-feature-item"><i class="fas fa-users"></i><span>Multiple child profiles</span></div>
+                <div class="auth-feature-item"><i class="fas fa-bell"></i><span>Real-time incident alerts</span></div>
+                <div class="auth-feature-item"><i class="fas fa-shield-halved"></i><span>Free forever, no credit card</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="auth-right">
+        <div class="auth-form-wrap">
+            <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--text-secondary);margin-bottom:28px;transition:color 0.2s" onmouseover="this.style.color='var(--accent-1)'" onmouseout="this.style.color='var(--text-secondary)'">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            <div class="nav-brand" style="margin-bottom:24px">
+                <div class="brand-icon"><i class="fas fa-shield-halved"></i></div>
+                <span>Guardian<span class="brand-accent">Net</span> <sup class="version-badge">2.0</sup></span>
+            </div>
+            <h3>Create Account</h3>
+            <p class="auth-sub">Join thousands of families keeping their children safe</p>
+            <form class="auth-form" id="registerForm">
+                <div class="form-row">
+                    <div class="auth-form-group">
+                        <label>First Name</label>
+                        <div class="auth-input-wrap">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="regFirst" placeholder="Rahul" required>
+                        </div>
+                    </div>
+                    <div class="auth-form-group">
+                        <label>Last Name</label>
+                        <div class="auth-input-wrap">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="regLast" placeholder="Sharma" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="auth-form-group">
+                    <label>Email Address</label>
+                    <div class="auth-input-wrap">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="regEmail" placeholder="rahul@example.com" required>
+                    </div>
+                </div>
+                <div class="auth-form-group">
+                    <label>Phone Number</label>
+                    <div class="auth-input-wrap">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="regPhone" placeholder="+91 9876543210" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="auth-form-group">
+                        <label>Password</label>
+                        <div class="auth-input-wrap">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="regPassword" placeholder="••••••••" required minlength="8">
+                            <button type="button" class="toggle-password"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="auth-form-group">
+                        <label>Confirm Password</label>
+                        <div class="auth-input-wrap">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="regConfirm" placeholder="••••••••" required>
+                            <button type="button" class="toggle-password"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <label class="form-check" style="font-size:0.85rem;color:var(--text-secondary)">
+                    <input type="checkbox" required> I agree to the <a href="#" style="color:var(--accent-1)">Terms of Service</a> and <a href="#" style="color:var(--accent-1)">Privacy Policy</a>
+                </label>
+                <button type="submit" class="btn-auth">
+                    <i class="fas fa-shield-halved"></i> Create My Account
+                </button>
+                <div class="auth-divider">or</div>
+                <p class="auth-switch">Already have an account? <a href="login.html">Sign in here</a></p>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

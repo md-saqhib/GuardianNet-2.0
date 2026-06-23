@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuardianNet 2.0 — Child Safety Intelligence Platform</title>
+    <meta name="description" content="GuardianNet 2.0 is an AI-powered child safety platform providing real-time incident reporting, intelligent threat detection, and community protection tools.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Cursor Glow -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Particle Canvas -->
+<canvas id="particleCanvas"></canvas>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-icon">
+                <i class="fas fa-shield-halved"></i>
+            </div>
+            <span>Guardian<span class="brand-accent">Net</span> <sup class="version-badge">2.0</sup></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#stats">Impact</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#testimonials">Stories</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="login.html" class="btn-ghost">Sign In</a>
+            <a href="register.html" class="btn-primary-nav">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <div class="hero-bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            AI-Powered Safety Intelligence Platform
+        </div>
+        <h1 class="hero-title">
+            Protecting Every Child<br>
+            <span class="gradient-text">Every Moment, Everywhere</span>
+        </h1>
+        <p class="hero-subtitle">
+            GuardianNet 2.0 combines artificial intelligence, real-time monitoring, and community networks to create an impenetrable shield around every child. From incident reporting to predictive threat analysis.
+        </p>
+        <div class="hero-actions">
+            <a href="register.html" class="btn-hero-primary">
+                <i class="fas fa-rocket"></i>
+                Start Protecting Now
+            </a>
+            <a href="dashboard.html" class="btn-hero-secondary">
+                <i class="fas fa-play-circle"></i>
+                View Live Dashboard
+            </a>
+        </div>
+        <div class="hero-trust">
+            <div class="trust-item">
+                <i class="fas fa-check-circle"></i>
+                <span>256-bit Encrypted</span>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-check-circle"></i>
+                <span>GDPR Compliant</span>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-check-circle"></i>
+                <span>24/7 Monitoring</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="dashboard-preview">
+            <div class="preview-header">
+                <div class="preview-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <span class="preview-title">GuardianNet Dashboard</span>
+                <div class="preview-status">
+                    <span class="status-live">● LIVE</span>
+                </div>
+            </div>
+            <div class="preview-body">
+                <div class="preview-stats-row">
+                    <div class="preview-stat-card blue">
+                        <div class="psc-icon"><i class="fas fa-child"></i></div>
+                        <div class="psc-info">
+                            <span class="psc-num" data-target="2847">0</span>
+                            <span class="psc-label">Protected</span>
+                        </div>
+                    </div>
+                    <div class="preview-stat-card orange">
+                        <div class="psc-icon"><i class="fas fa-bell"></i></div>
+                        <div class="psc-info">
+                            <span class="psc-num" data-target="134">0</span>
+                            <span class="psc-label">Incidents</span>
+                        </div>
+                    </div>
+                    <div class="preview-stat-card green">
+                        <div class="psc-icon"><i class="fas fa-check"></i></div>
+                        <div class="psc-info">
+                            <span class="psc-num" data-target="98">0</span>
+                            <span class="psc-label">% Resolved</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="preview-chart">
+                    <div class="chart-bars">
+                        <div class="chart-bar" style="--h:60%"><span>Mon</span></div>
+                        <div class="chart-bar" style="--h:80%"><span>Tue</span></div>
+                        <div class="chart-bar" style="--h:45%"><span>Wed</span></div>
+                        <div class="chart-bar" style="--h:90%"><span>Thu</span></div>
+                        <div class="chart-bar" style="--h:55%"><span>Fri</span></div>
+                        <div class="chart-bar" style="--h:70%"><span>Sat</span></div>
+                        <div class="chart-bar" style="--h:40%"><span>Sun</span></div>
+                    </div>
+                    <span class="chart-label">Weekly Incident Activity</span>
+                </div>
+                <div class="preview-alerts">
+                    <div class="alert-item resolved">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Case #2847 resolved — School Zone Alert</span>
+                        <time>2m ago</time>
+                    </div>
+                    <div class="alert-item pending">
+                        <i class="fas fa-clock"></i>
+                        <span>New report — Residential Area #09</span>
+                        <time>5m ago</time>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section" id="stats">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card" data-aos="fade-up" data-delay="0">
+                <div class="stat-icon" style="background: linear-gradient(135deg,#667eea,#764ba2)">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h2 class="stat-number counter" data-target="12500">0</h2>
+                    <p class="stat-label">Families Protected</p>
+                </div>
+            </div>
+            <div class="stat-card" data-aos="fade-up" data-delay="100">
+                <div class="stat-icon" style="background: linear-gradient(135deg,#f093fb,#f5576c)">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-info">
+                    <h2 class="stat-number counter" data-target="4231">0</h2>
+                    <p class="stat-label">Incidents Resolved</p>
+                </div>
+            </div>
+            <div class="stat-card" data-aos="fade-up" data-delay="200">
+                <div class="stat-icon" style="background: linear-gradient(135deg,#4facfe,#00f2fe)">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h2 class="stat-number"><span class="counter" data-target="98">0</span>%</h2>
+                    <p class="stat-label">Resolution Rate</p>
+                </div>
+            </div>
+            <div class="stat-card" data-aos="fade-up" data-delay="300">
+                <div class="stat-icon" style="background: linear-gradient(135deg,#43e97b,#38f9d7)">
+                    <i class="fas fa-city"></i>
+                </div>
+                <div class="stat-info">
+                    <h2 class="stat-number counter" data-target="47">0</h2>
+                    <p class="stat-label">Cities Covered</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" id="features">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">What's New in 2.0</div>
+            <h2 class="section-title">Smarter. Faster. <span class="gradient-text">Safer.</span></h2>
+            <p class="section-subtitle">Cutting-edge features engineered to deliver maximum protection with zero friction.</p>
+        </div>
+        <div class="features-grid">
+            <!-- Feature 1 -->
+            <div class="feature-card featured" data-aos="fade-up">
+                <div class="feature-glow"></div>
+                <div class="feature-header">
+                    <div class="feature-icon-wrap" style="--clr: #818cf8">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="feature-badge-new">NEW</div>
+                </div>
+                <h3>AI Threat Detection</h3>
+                <p>Machine learning models analyze incident patterns and flag potential threats before they escalate — predictive safety at scale.</p>
+                <div class="feature-tags">
+                    <span>ML-Powered</span>
+                    <span>Real-time</span>
+                    <span>Predictive</span>
+                </div>
+            </div>
+            <!-- Feature 2 -->
+            <div class="feature-card" data-aos="fade-up" data-delay="100">
+                <div class="feature-header">
+                    <div class="feature-icon-wrap" style="--clr: #fb923c">
+                        <i class="fas fa-map-location-dot"></i>
+                    </div>
+                </div>
+                <h3>Live Geo-Tracking</h3>
+                <p>Real-time location-based incident mapping with heatmaps, zone alerts, and geo-fencing capabilities for comprehensive area monitoring.</p>
+                <div class="feature-tags">
+                    <span>GPS</span>
+                    <span>Heatmaps</span>
+                    <span>Geo-fence</span>
+                </div>
+            </div>
+            <!-- Feature 3 -->
+            <div class="feature-card" data-aos="fade-up" data-delay="200">
+                <div class="feature-header">
+                    <div class="feature-icon-wrap" style="--clr: #34d399">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                </div>
+                <h3>SOS Emergency Mode</h3>
+                <p>One-touch emergency activation sends instant alerts to authorities, guardians and community responders with location data.</p>
+                <div class="feature-tags">
+                    <span>Instant Alert</span>
+                    <span>Multi-channel</span>
+                </div>
+            </div>
+            <!-- Feature 4 -->
+            <div class="feature-card" data-aos="fade-up" data-delay="300">
+                <div class="feature-header">
+                    <div class="feature-icon-wrap" style="--clr: #f472b6">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                </div>
+                <h3>Anonymous Reporting</h3>
+                <p>Secure, end-to-end encrypted anonymous reporting system encouraging community members to report without fear of repercussion.</p>
+                <div class="feature-tags">
+                    <span>E2E Encrypted</span>
+                    <span>Anonymous</span>
+                </div>
+            </div>
+            <!-- Feature 5 -->
+            <div class="feature-card" data-aos="fade-up" data-delay="400">
+                <div class="feature-header">
+                    <div class="feature-icon-wrap" style="--clr: #60a5fa">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                </div>
+                <h3>Analytics Dashboard</h3>
+                <p>Interactive charts, trend analytics, resolution metrics and downloadable reports — full administrative intelligence hub.</p>
+                <div class="feature-tags">
+                    <span>Charts</span>
+                    <span>Export PDF</span>
+                    <span>Trends</span>
+                </div>
+            </div>
+            <!-- Feature 6 -->
+            <div class="feature-card" data-aos="fade-up" data-delay="500">
+                <div class="feature-header">
+                    <div class="feature-icon-wrap" style="--clr: #a78bfa">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                </div>
+                <h3>Smart Notifications</h3>
+                <p>AI-prioritized push notifications, SMS alerts, and in-app updates that route the right information to the right people instantly.</p>
+                <div class="feature-tags">
+                    <span>Push</span>
+                    <span>SMS</span>
+                    <span>Email</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-visual">
+                <div class="about-card-stack">
+                    <div class="about-card card-main">
+                        <div class="acm-icon"><i class="fas fa-shield-halved"></i></div>
+                        <div class="acm-text">
+                            <strong>GuardianNet 2.0</strong>
+                            <span>Next-Gen Child Safety Platform</span>
+                        </div>
+                    </div>
+                    <div class="about-card card-float card-float-1">
+                        <i class="fas fa-brain text-purple"></i>
+                        <span>AI Powered</span>
+                    </div>
+                    <div class="about-card card-float card-float-2">
+                        <i class="fas fa-lock text-green"></i>
+                        <span>Fully Secured</span>
+                    </div>
+                    <div class="about-card card-float card-float-3">
+                        <i class="fas fa-satellite-dish text-blue"></i>
+                        <span>Real-time</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-content">
+                <div class="section-badge">Our Mission</div>
+                <h2 class="section-title">Building a World Where <span class="gradient-text">Every Child is Safe</span></h2>
+                <p class="about-text">GuardianNet 2.0 is the evolution of our original Child Safety Tracking System — rebuilt from the ground up with modern AI, real-time data infrastructure, and a human-first design philosophy.</p>
+                <p class="about-text">We bridge the gap between parents, schools, law enforcement, and communities to create a unified defense network that responds faster and smarter to every threat.</p>
+                <div class="about-features-list">
+                    <div class="afl-item">
+                        <i class="fas fa-check"></i>
+                        <span>24/7 automated threat monitoring with AI triage</span>
+                    </div>
+                    <div class="afl-item">
+                        <i class="fas fa-check"></i>
+                        <span>Seamless coordination between parents and authorities</span>
+                    </div>
+                    <div class="afl-item">
+                        <i class="fas fa-check"></i>
+                        <span>Military-grade encryption on all data transmissions</span>
+                    </div>
+                    <div class="afl-item">
+                        <i class="fas fa-check"></i>
+                        <span>Community-driven safety networks and reporting</span>
+                    </div>
+                </div>
+                <a href="register.html" class="btn-primary-block">
+                    Join the Network <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section" id="testimonials">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">Community Stories</div>
+            <h2 class="section-title">Trusted by <span class="gradient-text">Thousands of Families</span></h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="t-stars">★★★★★</div>
+                <p>"GuardianNet 2.0 gave us peace of mind we never had before. The AI alert system caught a concerning pattern near our daughter's school before anything happened."</p>
+                <div class="t-author">
+                    <div class="t-avatar" style="background: linear-gradient(135deg,#667eea,#764ba2)">P</div>
+                    <div class="t-info">
+                        <strong>Priya Sharma</strong>
+                        <span>Parent, Bangalore</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card featured-t">
+                <div class="t-stars">★★★★★</div>
+                <p>"As a school administrator, the dashboard gives me an instant overview of all safety reports. The SOS feature is a game-changer for emergency response."</p>
+                <div class="t-author">
+                    <div class="t-avatar" style="background: linear-gradient(135deg,#f093fb,#f5576c)">R</div>
+                    <div class="t-info">
+                        <strong>Rahul Mehta</strong>
+                        <span>Principal, Delhi Public School</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="t-stars">★★★★★</div>
+                <p>"The anonymous reporting feature made a difference in our community. People are reporting incidents they never would have before. Response times improved by 70%."</p>
+                <div class="t-author">
+                    <div class="t-avatar" style="background: linear-gradient(135deg,#43e97b,#38f9d7)">A</div>
+                    <div class="t-info">
+                        <strong>Anjali Nair</strong>
+                        <span>Community Safety Officer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="cta-orbs">
+        <div class="cta-orb cta-orb-1"></div>
+        <div class="cta-orb cta-orb-2"></div>
+    </div>
+    <div class="container">
+        <div class="cta-content">
+            <h2>Ready to Protect Your Family?</h2>
+            <p>Join over 12,500 families already using GuardianNet 2.0. Set up in under 3 minutes.</p>
+            <div class="cta-actions">
+                <a href="register.html" class="btn-cta-primary">
+                    <i class="fas fa-shield-halved"></i>
+                    Create Free Account
+                </a>
+                <a href="login.html" class="btn-cta-secondary">
+                    Sign In to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">Get in Touch</div>
+            <h2 class="section-title">We're Here to <span class="gradient-text">Help</span></h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon" style="background: linear-gradient(135deg,#667eea,#764ba2)">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <strong>Email Support</strong>
+                        <span>support@guardiannet.in</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon" style="background: linear-gradient(135deg,#f093fb,#f5576c)">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <strong>Emergency Helpline</strong>
+                        <span>+91 1800-GUARDIAN</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon" style="background: linear-gradient(135deg,#43e97b,#38f9d7)">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <strong>Headquarters</strong>
+                        <span>NHCE, Bangalore, Karnataka</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon" style="background: linear-gradient(135deg,#4facfe,#00f2fe)">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div>
+                        <strong>Live Chat</strong>
+                        <span>Available 24/7 on platform</span>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="contactName" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="contactEmail" placeholder="name@example.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" id="contactSubject" placeholder="How can we help?">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="contactMsg" rows="4" placeholder="Tell us more..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i>
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-brand">
+                    <div class="brand-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <span>Guardian<span class="brand-accent">Net</span> 2.0</span>
+                </a>
+                <p>An AI-powered child safety intelligence platform designed to protect, monitor, and respond to threats in real time.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="login.html">User Login</a></li>
+                    <li><a href="admin.html">Admin Portal</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">GDPR Compliance</a></li>
+                    <li><a href="#">Data Security</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 GuardianNet 2.0 — Child Safety Intelligence Platform. Developed by MCA Students, NHCE Bangalore.</p>
+            <div class="footer-badges">
+                <span><i class="fas fa-lock"></i> SSL Secured</span>
+                <span><i class="fas fa-shield-halved"></i> GDPR Ready</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
