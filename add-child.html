@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Child Profile — GuardianNet 2.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand"><a href="index.html" class="nav-brand"><div class="brand-icon"><i class="fas fa-shield-halved"></i></div><span>Guardian<span class="brand-accent">Net</span></span></a></div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-section-title">Navigation</div>
+            <a href="dashboard.html" class="sidebar-link"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="add-child.html" class="sidebar-link active"><i class="fas fa-child"></i> My Children</a>
+            <a href="report.html" class="sidebar-link"><i class="fas fa-triangle-exclamation"></i> Report Incident</a>
+            <a href="feedback.html" class="sidebar-link"><i class="fas fa-comment-dots"></i> Feedback</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="sidebar-avatar">RS</div>
+                <div class="sidebar-user-info"><strong>Rahul Sharma</strong><span>Parent</span></div>
+                <a href="login.html" style="color:var(--text-muted);font-size:0.85rem"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </div>
+    </aside>
+    <div class="main-content">
+        <header class="main-header">
+            <div class="main-header-left"><h2>My Children</h2><span class="main-header-sub">Manage your registered child profiles</span></div>
+            <div class="main-header-right"><button class="header-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button></div>
+        </header>
+        <div class="page-content">
+            <!-- Existing Children -->
+            <div class="data-card" style="margin-bottom:24px">
+                <div class="data-card-header">
+                    <div class="data-card-title"><i class="fas fa-users"></i> Registered Profiles (2)</div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;padding:20px">
+                    <div style="background:rgba(129,140,248,0.06);border:1px solid rgba(129,140,248,0.2);border-radius:16px;padding:20px;display:flex;align-items:center;gap:16px;transition:all 0.3s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+                        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#818cf8,#764ba2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;color:white;flex-shrink:0">A</div>
+                        <div style="flex:1">
+                            <div style="font-weight:600;color:var(--text-primary);margin-bottom:3px">Arjun Sharma</div>
+                            <div style="font-size:0.78rem;color:var(--text-secondary)">Age: 10 • Class 5th • Green Valley School</div>
+                            <span class="status-badge resolved" style="margin-top:6px;display:inline-flex">● Active</span>
+                        </div>
+                        <button onclick="showToast('Profile options for Arjun','info')" style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--text-muted);cursor:pointer;font-size:0.8rem;transition:all 0.2s" onmouseover="this.style.color='var(--accent-1)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fas fa-ellipsis-v"></i></button>
+                    </div>
+                    <div style="background:rgba(244,114,182,0.06);border:1px solid rgba(244,114,182,0.2);border-radius:16px;padding:20px;display:flex;align-items:center;gap:16px;transition:all 0.3s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+                        <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#f472b6,#f093fb);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;color:white;flex-shrink:0">P</div>
+                        <div style="flex:1">
+                            <div style="font-weight:600;color:var(--text-primary);margin-bottom:3px">Priya Sharma</div>
+                            <div style="font-size:0.78rem;color:var(--text-secondary)">Age: 7 • Class 2nd • Green Valley School</div>
+                            <span class="status-badge resolved" style="margin-top:6px;display:inline-flex">● Active</span>
+                        </div>
+                        <button onclick="showToast('Profile options for Priya','info')" style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--text-muted);cursor:pointer;font-size:0.8rem;transition:all 0.2s" onmouseover="this.style.color='var(--accent-1)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fas fa-ellipsis-v"></i></button>
+                    </div>
+                </div>
+            </div>
+            <!-- Add New -->
+            <div class="data-card">
+                <div class="data-card-header">
+                    <div class="data-card-title"><i class="fas fa-plus-circle" style="color:#34d399"></i> Add New Child Profile</div>
+                </div>
+                <div style="padding:28px">
+                    <form class="auth-form" id="addChildForm">
+                        <div class="form-row">
+                            <div class="auth-form-group"><label>First Name *</label><div class="auth-input-wrap"><i class="fas fa-user"></i><input type="text" placeholder="Child's first name" required></div></div>
+                            <div class="auth-form-group"><label>Last Name *</label><div class="auth-input-wrap"><i class="fas fa-user"></i><input type="text" placeholder="Child's last name" required></div></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="auth-form-group"><label>Date of Birth *</label><div class="auth-input-wrap"><i class="fas fa-calendar"></i><input type="date" required style="padding-left:40px"></div></div>
+                            <div class="auth-form-group"><label>Gender</label><div class="auth-input-wrap"><i class="fas fa-venus-mars"></i><select style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:12px 16px 12px 40px;color:var(--text-primary);font-family:var(--font-primary);font-size:0.9rem;outline:none"><option>Male</option><option>Female</option><option>Other</option></select></div></div>
+                        </div>
+                        <div class="auth-form-group"><label>School Name *</label><div class="auth-input-wrap"><i class="fas fa-school"></i><input type="text" placeholder="School or institution name" required></div></div>
+                        <div class="auth-form-group"><label>Class / Grade</label><div class="auth-input-wrap"><i class="fas fa-book"></i><input type="text" placeholder="e.g. Class 5th"></div></div>
+                        <div class="auth-form-group"><label>Home Address</label><div class="auth-input-wrap"><i class="fas fa-home"></i><input type="text" placeholder="Residential address"></div></div>
+                        <div class="auth-form-group"><label>Medical Notes / Special Requirements</label><textarea style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-family:var(--font-primary);font-size:0.9rem;color:var(--text-primary);outline:none;resize:vertical" placeholder="Any medical conditions, allergies, or special needs..."></textarea></div>
+                        <button type="submit" class="btn-auth" style="max-width:300px">
+                            <i class="fas fa-child"></i> Add Child Profile
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

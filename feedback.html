@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Feedback — GuardianNet 2.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand"><a href="index.html" class="nav-brand"><div class="brand-icon"><i class="fas fa-shield-halved"></i></div><span>Guardian<span class="brand-accent">Net</span></span></a></div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-section-title">Navigation</div>
+            <a href="dashboard.html" class="sidebar-link"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="add-child.html" class="sidebar-link"><i class="fas fa-child"></i> My Children</a>
+            <a href="report.html" class="sidebar-link"><i class="fas fa-triangle-exclamation"></i> Report Incident</a>
+            <a href="feedback.html" class="sidebar-link active"><i class="fas fa-comment-dots"></i> Feedback</a>
+        </nav>
+        <div class="sidebar-footer"><div class="sidebar-user"><div class="sidebar-avatar">RS</div><div class="sidebar-user-info"><strong>Rahul Sharma</strong><span>Parent</span></div><a href="login.html" style="color:var(--text-muted);font-size:0.85rem"><i class="fas fa-sign-out-alt"></i></a></div></div>
+    </aside>
+    <div class="main-content">
+        <header class="main-header">
+            <div class="main-header-left"><h2>Submit Feedback</h2><span class="main-header-sub">Help us improve GuardianNet for everyone</span></div>
+            <div class="main-header-right"><button class="header-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button></div>
+        </header>
+        <div class="page-content">
+            <div style="display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start">
+                <div class="data-card">
+                    <div class="data-card-header"><div class="data-card-title"><i class="fas fa-star"></i> Your Feedback</div></div>
+                    <div style="padding:28px">
+                        <form class="auth-form" id="feedbackForm">
+                            <div class="auth-form-group">
+                                <label>Rate Your Experience</label>
+                                <div class="star-rating" style="display:flex;gap:8px;font-size:2rem;cursor:pointer">
+                                    <span class="star" style="color:var(--text-muted);transition:color 0.2s"><i class="fas fa-star"></i></span>
+                                    <span class="star" style="color:var(--text-muted);transition:color 0.2s"><i class="fas fa-star"></i></span>
+                                    <span class="star" style="color:var(--text-muted);transition:color 0.2s"><i class="fas fa-star"></i></span>
+                                    <span class="star" style="color:var(--text-muted);transition:color 0.2s"><i class="fas fa-star"></i></span>
+                                    <span class="star" style="color:var(--text-muted);transition:color 0.2s"><i class="fas fa-star"></i></span>
+                                </div>
+                                <input type="hidden" id="ratingValue" value="0">
+                            </div>
+                            <div class="auth-form-group"><label>Feedback Category</label><div class="auth-input-wrap"><i class="fas fa-tag"></i><select style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:12px 16px 12px 40px;color:var(--text-primary);font-family:var(--font-primary);font-size:0.9rem;outline:none"><option>General Experience</option><option>Incident Reporting</option><option>Dashboard UI</option><option>Response Time</option><option>Feature Request</option><option>Bug Report</option></select></div></div>
+                            <div class="auth-form-group"><label>Subject</label><div class="auth-input-wrap"><i class="fas fa-heading"></i><input type="text" placeholder="Brief subject line"></div></div>
+                            <div class="auth-form-group"><label>Your Feedback *</label><textarea style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-family:var(--font-primary);font-size:0.9rem;color:var(--text-primary);outline:none;resize:vertical;min-height:140px" placeholder="Tell us what you think, what can be improved, or any features you'd love to see..." required></textarea></div>
+                            <button type="submit" class="btn-auth"><i class="fas fa-paper-plane"></i> Submit Feedback</button>
+                        </form>
+                    </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:16px">
+                    <div class="data-card">
+                        <div class="data-card-header"><div class="data-card-title"><i class="fas fa-chart-bar"></i> Community Ratings</div></div>
+                        <div style="padding:20px;display:flex;flex-direction:column;gap:12px">
+                            <div style="text-align:center;margin-bottom:8px"><div style="font-size:3rem;font-weight:800;color:var(--text-primary)">4.8</div><div style="color:#fbbf24;font-size:1.3rem;letter-spacing:2px">★★★★★</div><div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px">Based on 1,247 reviews</div></div>
+                            <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:0.75rem;color:var(--text-muted);width:20px">5★</span><div style="flex:1;background:rgba(255,255,255,0.06);border-radius:4px;height:6px;overflow:hidden"><div style="width:78%;height:100%;background:#34d399;border-radius:4px"></div></div><span style="font-size:0.72rem;color:var(--text-muted)">78%</span></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:0.75rem;color:var(--text-muted);width:20px">4★</span><div style="flex:1;background:rgba(255,255,255,0.06);border-radius:4px;height:6px;overflow:hidden"><div style="width:15%;height:100%;background:#4facfe;border-radius:4px"></div></div><span style="font-size:0.72rem;color:var(--text-muted)">15%</span></div><div style="display:flex;align-items:center;gap:8px"><span style="font-size:0.75rem;color:var(--text-muted);width:20px">3★</span><div style="flex:1;background:rgba(255,255,255,0.06);border-radius:4px;height:6px;overflow:hidden"><div style="width:7%;height:100%;background:#fbbf24;border-radius:4px"></div></div><span style="font-size:0.72rem;color:var(--text-muted)">7%</span></div></div>
+                        </div>
+                    </div>
+                    <div style="background:rgba(129,140,248,0.06);border:1px solid rgba(129,140,248,0.2);border-radius:16px;padding:20px">
+                        <div style="font-size:0.85rem;font-weight:600;color:var(--text-primary);margin-bottom:12px"><i class="fas fa-quote-left" style="color:var(--accent-1);margin-right:6px"></i>Recent Feedback</div>
+                        <div style="font-size:0.8rem;color:var(--text-secondary);font-style:italic;line-height:1.6;margin-bottom:10px">&ldquo;The AI alert system is incredible. Got notified before the situation even escalated.&rdquo;</div>
+                        <div style="font-size:0.75rem;color:var(--text-muted)">— Meena R., Parent • Jun 2026</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

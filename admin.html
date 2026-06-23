@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control Center — GuardianNet 2.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+    .sidebar { background: #030712; }
+    .main-content { background: #050914; }
+    .admin-metric { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 22px 20px; position: relative; overflow: hidden; transition: all 0.3s; }
+    .admin-metric:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.12); }
+    .admin-metric::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background: var(--mc-color); }
+    .progress-ring { position:relative; width:100%; }
+    .progress-bar-dark { background: rgba(255,255,255,0.06); border-radius: 8px; height: 8px; margin-bottom:12px; overflow:hidden; }
+    .progress-fill { height:100%; border-radius:8px; background: var(--fill-color); transition: width 1s ease; }
+    .status-select { background:rgba(255,255,255,0.06); border:1px solid var(--border); border-radius:8px; padding:4px 10px; color:var(--text-primary); font-family:var(--font-primary); font-size:0.78rem; cursor:pointer; outline:none; }
+    .admin-badge { background: linear-gradient(135deg,#f093fb,#f5576c); color:white; font-size:0.6rem; padding:3px 7px; border-radius:4px; font-weight:700; letter-spacing:1px; }
+    </style>
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="nav-brand">
+                <div class="brand-icon" style="background:linear-gradient(135deg,#f5576c,#f093fb)"><i class="fas fa-shield-halved"></i></div>
+                <span>Admin <span class="admin-badge">CONTROL</span></span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-section-title">Administration</div>
+            <a href="admin.html" class="sidebar-link active"><i class="fas fa-chart-line"></i> Command Center</a>
+            <a href="#" class="sidebar-link"><i class="fas fa-users"></i> User Management <span class="link-badge">12</span></a>
+            <a href="#" class="sidebar-link"><i class="fas fa-child"></i> Children Registry</a>
+            <a href="#" class="sidebar-link"><i class="fas fa-triangle-exclamation"></i> All Incidents <span class="link-badge">5</span></a>
+            <a href="#" class="sidebar-link"><i class="fas fa-comments"></i> Feedback Center</a>
+            <div class="sidebar-section-title" style="margin-top:8px">Analytics</div>
+            <a href="#" class="sidebar-link"><i class="fas fa-chart-pie"></i> Reports</a>
+            <a href="#" class="sidebar-link"><i class="fas fa-map"></i> Heat Map</a>
+            <a href="#" class="sidebar-link"><i class="fas fa-brain"></i> AI Insights</a>
+            <a href="#" class="sidebar-link"><i class="fas fa-cog"></i> System Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="sidebar-avatar" style="background:linear-gradient(135deg,#f5576c,#f093fb)">SA</div>
+                <div class="sidebar-user-info">
+                    <strong>System Admin</strong>
+                    <span>Super Administrator</span>
+                </div>
+                <a href="login.html" style="color:var(--text-muted);font-size:0.85rem;margin-left:4px" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </div>
+    </aside>
+    <div class="main-content">
+        <header class="main-header">
+            <div class="main-header-left">
+                <h2 style="display:flex;align-items:center;gap:8px">Admin Control Center <span style="font-size:0.75rem;background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.2);padding:3px 8px;border-radius:6px;font-weight:600">LIVE</span></h2>
+                <span class="main-header-sub" id="liveClock">Loading...</span>
+            </div>
+            <div class="main-header-right">
+                <button class="header-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+                <button class="header-btn" onclick="showToast('System health: All systems operational.','success')"><i class="fas fa-heartbeat"></i></button>
+                <div class="sidebar-avatar" style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#f5576c,#f093fb)">SA</div>
+            </div>
+        </header>
+        <div class="page-content">
+            <!-- System Alert -->
+            <div style="background:rgba(251,146,60,0.08);border:1px solid rgba(251,146,60,0.2);border-radius:16px;padding:16px 24px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+                <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:36px;height:36px;border-radius:10px;background:rgba(251,146,60,0.15);display:flex;align-items:center;justify-content:center;color:#fb923c;font-size:1rem"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div>
+                        <div style="font-size:0.9rem;font-weight:600;color:var(--text-primary)">5 Incidents Require Review</div>
+                        <div style="font-size:0.78rem;color:var(--text-secondary)">3 critical cases pending admin action</div>
+                    </div>
+                </div>
+                <button onclick="showToast('Reviewing all pending incidents...','info')" style="padding:8px 18px;background:rgba(251,146,60,0.15);border:1px solid rgba(251,146,60,0.3);color:#fb923c;border-radius:8px;font-family:var(--font-primary);font-size:0.82rem;font-weight:600;cursor:pointer;transition:all 0.2s">Review Now</button>
+            </div>
+            <!-- Admin Metrics -->
+            <div class="metrics-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:28px">
+                <div class="admin-metric" style="--mc-color:linear-gradient(90deg,#818cf8,#764ba2)">
+                    <div class="metric-label"><i class="fas fa-users" style="color:#818cf8"></i> Total Users</div>
+                    <div class="metric-value">127</div>
+                    <div class="metric-trend up"><i class="fas fa-arrow-up"></i> +8 this month</div>
+                </div>
+                <div class="admin-metric" style="--mc-color:linear-gradient(90deg,#34d399,#38f9d7)">
+                    <div class="metric-label"><i class="fas fa-child" style="color:#34d399"></i> Children</div>
+                    <div class="metric-value">284</div>
+                    <div class="metric-trend up"><i class="fas fa-arrow-up"></i> +15 this month</div>
+                </div>
+                <div class="admin-metric" style="--mc-color:linear-gradient(90deg,#f87171,#f5576c)">
+                    <div class="metric-label"><i class="fas fa-triangle-exclamation" style="color:#f87171"></i> Open Incidents</div>
+                    <div class="metric-value">5</div>
+                    <div class="metric-trend down"><i class="fas fa-arrow-down"></i> Needs attention</div>
+                </div>
+                <div class="admin-metric" style="--mc-color:linear-gradient(90deg,#fbbf24,#fa709a)">
+                    <div class="metric-label"><i class="fas fa-comments" style="color:#fbbf24"></i> Feedback</div>
+                    <div class="metric-value">43</div>
+                    <div class="metric-trend up"><i class="fas fa-arrow-up"></i> 4.8/5 avg rating</div>
+                </div>
+            </div>
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- All Incidents Table -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-card-title"><i class="fas fa-triangle-exclamation"></i> Incident Management</div>
+                        <span class="data-card-action" onclick="showToast('Exporting incidents to PDF...','info')">Export PDF</span>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table class="data-table">
+                            <thead><tr><th>ID</th><th>Title</th><th>Reporter</th><th>Child</th><th>Status</th><th>Priority</th><th>Action</th></tr></thead>
+                            <tbody>
+                                <tr><td class="incident-id">#1045</td><td class="incident-title">School Threat</td><td>Priya S.</td><td>Arjun</td><td><span class="status-badge critical">● Critical</span></td><td><span class="status-badge critical">HIGH</span></td><td><select class="status-select"><option>Pending</option><option>In Progress</option><option>Resolved</option></select></td></tr>
+                                <tr><td class="incident-id">#1044</td><td class="incident-title">Bullying Report</td><td>Meera K.</td><td>Divya</td><td><span class="status-badge pending">● Pending</span></td><td><span class="status-badge pending">MED</span></td><td><select class="status-select"><option>Pending</option><option selected>In Progress</option><option>Resolved</option></select></td></tr>
+                                <tr><td class="incident-id">#1043</td><td class="incident-title">Stranger Alert</td><td>Raj M.</td><td>Rohit</td><td><span class="status-badge resolved">● Resolved</span></td><td><span class="status-badge resolved">LOW</span></td><td><select class="status-select"><option>Pending</option><option>In Progress</option><option selected>Resolved</option></select></td></tr>
+                                <tr><td class="incident-id">#1042</td><td class="incident-title">Lost Child</td><td>Anita R.</td><td>Kavya</td><td><span class="status-badge resolved">● Resolved</span></td><td><span class="status-badge resolved">LOW</span></td><td><select class="status-select"><option>Pending</option><option>In Progress</option><option selected>Resolved</option></select></td></tr>
+                                <tr><td class="incident-id">#1041</td><td class="incident-title">Online Harassment</td><td>Vikram S.</td><td>Anjali</td><td><span class="status-badge pending">● Pending</span></td><td><span class="status-badge critical">HIGH</span></td><td><select class="status-select"><option selected>Pending</option><option>In Progress</option><option>Resolved</option></select></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- System Insights -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-card-title"><i class="fas fa-chart-pie"></i> Resolution Stats</div>
+                    </div>
+                    <div style="padding:20px;display:flex;flex-direction:column;gap:16px">
+                        <div>
+                            <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.82rem;color:var(--text-secondary)">
+                                <span>Resolved Cases</span><span style="color:#34d399;font-weight:600">72%</span>
+                            </div>
+                            <div class="progress-bar-dark"><div class="progress-fill" style="--fill-color:#34d399;width:72%"></div></div>
+                        </div>
+                        <div>
+                            <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.82rem;color:var(--text-secondary)">
+                                <span>In Progress</span><span style="color:#fbbf24;font-weight:600">18%</span>
+                            </div>
+                            <div class="progress-bar-dark"><div class="progress-fill" style="--fill-color:#fbbf24;width:18%"></div></div>
+                        </div>
+                        <div>
+                            <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.82rem;color:var(--text-secondary)">
+                                <span>Critical Pending</span><span style="color:#f87171;font-weight:600">10%</span>
+                            </div>
+                            <div class="progress-bar-dark"><div class="progress-fill" style="--fill-color:#f87171;width:10%"></div></div>
+                        </div>
+                        <hr style="border-color:var(--border);opacity:0.5">
+                        <div style="font-size:0.82rem;color:var(--text-secondary);font-weight:600;margin-bottom:6px">Quick Admin Actions</div>
+                        <button class="quick-action-btn" onclick="showToast('Generating system report...','info')">
+                            <div class="qa-icon" style="background:linear-gradient(135deg,#667eea,#764ba2)"><i class="fas fa-file-pdf"></i></div>
+                            Generate Monthly Report
+                        </button>
+                        <button class="quick-action-btn" onclick="showToast('AI analysis running...','info')">
+                            <div class="qa-icon" style="background:linear-gradient(135deg,#43e97b,#38f9d7)"><i class="fas fa-brain"></i></div>
+                            Run AI Threat Analysis
+                        </button>
+                        <button class="quick-action-btn" onclick="showToast('Sending system-wide alerts...','info')">
+                            <div class="qa-icon" style="background:linear-gradient(135deg,#f5576c,#f093fb)"><i class="fas fa-broadcast-tower"></i></div>
+                            Broadcast Safety Alert
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

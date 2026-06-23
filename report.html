@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Incident — GuardianNet 2.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <a href="index.html" class="nav-brand"><div class="brand-icon"><i class="fas fa-shield-halved"></i></div><span>Guardian<span class="brand-accent">Net</span></span></a>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="sidebar-section-title">Navigation</div>
+            <a href="dashboard.html" class="sidebar-link"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="add-child.html" class="sidebar-link"><i class="fas fa-child"></i> My Children</a>
+            <a href="report.html" class="sidebar-link active"><i class="fas fa-triangle-exclamation"></i> Report Incident</a>
+            <a href="feedback.html" class="sidebar-link"><i class="fas fa-comment-dots"></i> Feedback</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="sidebar-avatar">RS</div>
+                <div class="sidebar-user-info"><strong>Rahul Sharma</strong><span>Parent</span></div>
+                <a href="login.html" style="color:var(--text-muted);font-size:0.85rem"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </div>
+    </aside>
+    <div class="main-content">
+        <header class="main-header">
+            <div class="main-header-left">
+                <h2>Report an Incident</h2>
+                <span class="main-header-sub">All reports are encrypted and handled with strict confidentiality</span>
+            </div>
+            <div class="main-header-right">
+                <button class="header-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+            </div>
+        </header>
+        <div class="page-content">
+            <div style="display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start">
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-card-title"><i class="fas fa-flag"></i> New Incident Report</div>
+                    </div>
+                    <div style="padding:28px">
+                        <div style="background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.15);border-radius:12px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:center;gap:10px;font-size:0.85rem;color:#fca5a5">
+                            <i class="fas fa-shield-virus"></i>
+                            <span>All reports are end-to-end encrypted. You can also report <strong>anonymously</strong> below.</span>
+                        </div>
+                        <form class="auth-form" id="reportForm">
+                            <div class="auth-form-group">
+                                <label>Incident Title *</label>
+                                <div class="auth-input-wrap">
+                                    <i class="fas fa-heading"></i>
+                                    <input type="text" placeholder="Brief description of the incident" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="auth-form-group">
+                                    <label>Incident Type *</label>
+                                    <div class="auth-input-wrap">
+                                        <i class="fas fa-tag"></i>
+                                        <select style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:12px 16px 12px 40px;color:var(--text-primary);font-family:var(--font-primary);font-size:0.9rem;outline:none" required>
+                                            <option value="">Select type...</option>
+                                            <option>Bullying</option>
+                                            <option>Stranger Danger</option>
+                                            <option>Physical Harm</option>
+                                            <option>Online Harassment</option>
+                                            <option>Lost Child</option>
+                                            <option>Suspicious Activity</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="auth-form-group">
+                                    <label>Child Involved *</label>
+                                    <div class="auth-input-wrap">
+                                        <i class="fas fa-child"></i>
+                                        <select style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:12px 16px 12px 40px;color:var(--text-primary);font-family:var(--font-primary);font-size:0.9rem;outline:none" required>
+                                            <option value="">Select child...</option>
+                                            <option>Arjun Sharma</option>
+                                            <option>Priya Sharma</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="auth-form-group">
+                                <label>Location *</label>
+                                <div class="auth-input-wrap">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <input type="text" placeholder="e.g. School Zone, Bus Stop, Park" required>
+                                </div>
+                            </div>
+                            <div class="auth-form-group">
+                                <label>Date & Time of Incident</label>
+                                <div class="auth-input-wrap">
+                                    <i class="fas fa-calendar"></i>
+                                    <input type="datetime-local" style="padding-left:40px">
+                                </div>
+                            </div>
+                            <div class="auth-form-group">
+                                <label>Severity Level</label>
+                                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                                    <label style="display:flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.25);border-radius:8px;cursor:pointer;font-size:0.82rem;color:#34d399">
+                                        <input type="radio" name="severity" value="low"> Low
+                                    </label>
+                                    <label style="display:flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.25);border-radius:8px;cursor:pointer;font-size:0.82rem;color:#fbbf24">
+                                        <input type="radio" name="severity" value="medium" checked> Medium
+                                    </label>
+                                    <label style="display:flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);border-radius:8px;cursor:pointer;font-size:0.82rem;color:#f87171">
+                                        <input type="radio" name="severity" value="high"> High / Critical
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="auth-form-group">
+                                <label>Detailed Description *</label>
+                                <textarea style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-family:var(--font-primary);font-size:0.9rem;color:var(--text-primary);outline:none;resize:vertical;min-height:140px" placeholder="Provide as much detail as possible about what happened..." required></textarea>
+                            </div>
+                            <label class="form-check" style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:8px">
+                                <input type="checkbox"> Report Anonymously (your name will be hidden from the report)
+                            </label>
+                            <button type="submit" class="btn-auth" style="margin-top:8px">
+                                <i class="fas fa-paper-plane"></i> Submit Incident Report
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <!-- Tips Panel -->
+                <div style="display:flex;flex-direction:column;gap:16px">
+                    <div class="data-card">
+                        <div class="data-card-header"><div class="data-card-title"><i class="fas fa-lightbulb" style="color:#fbbf24"></i> Reporting Tips</div></div>
+                        <div style="padding:18px;display:flex;flex-direction:column;gap:12px">
+                            <div style="font-size:0.82rem;color:var(--text-secondary);display:flex;gap:8px;align-items:flex-start">
+                                <i class="fas fa-check-circle" style="color:#34d399;margin-top:2px;flex-shrink:0"></i>
+                                <span>Be as specific as possible about time, location, and people involved</span>
+                            </div>
+                            <div style="font-size:0.82rem;color:var(--text-secondary);display:flex;gap:8px;align-items:flex-start">
+                                <i class="fas fa-check-circle" style="color:#34d399;margin-top:2px;flex-shrink:0"></i>
+                                <span>If immediate danger, use the SOS button on your dashboard</span>
+                            </div>
+                            <div style="font-size:0.82rem;color:var(--text-secondary);display:flex;gap:8px;align-items:flex-start">
+                                <i class="fas fa-check-circle" style="color:#34d399;margin-top:2px;flex-shrink:0"></i>
+                                <span>All reports are reviewed within 24 hours by trained staff</span>
+                            </div>
+                            <div style="font-size:0.82rem;color:var(--text-secondary);display:flex;gap:8px;align-items:flex-start">
+                                <i class="fas fa-check-circle" style="color:#34d399;margin-top:2px;flex-shrink:0"></i>
+                                <span>Anonymous reports are equally valid and taken seriously</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.15);border-radius:16px;padding:20px;text-align:center">
+                        <div style="font-size:1.5rem;margin-bottom:8px">🚨</div>
+                        <div style="font-size:0.85rem;font-weight:600;color:var(--text-primary);margin-bottom:6px">Immediate Danger?</div>
+                        <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:14px">Call emergency services immediately</div>
+                        <div style="font-size:1.3rem;font-weight:800;color:#f87171;letter-spacing:1px">112</div>
+                        <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px">National Emergency Helpline</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
